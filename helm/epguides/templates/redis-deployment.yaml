@@ -23,7 +23,7 @@ spec:
           command:
             - redis-server
             - --maxmemory
-            - {{ .Values.redis.maxmemory }}
+            - {{ .Values.redis.maxmemory | quote }}
             - --maxmemory-policy
             - allkeys-lru
             - --save
@@ -47,11 +47,11 @@ spec:
             failureThreshold: 5
           resources:
             requests:
-              cpu: {{ .Values.redis.resources.requests.cpu }}
-              memory: {{ .Values.redis.resources.requests.memory }}
+              cpu: {{ .Values.redis.resources.requests.cpu | quote }}
+              memory: {{ .Values.redis.resources.requests.memory | quote }}
             limits:
-              cpu: {{ .Values.redis.resources.limits.cpu }}
-              memory: {{ .Values.redis.resources.limits.memory }}
+              cpu: {{ .Values.redis.resources.limits.cpu | quote }}
+              memory: {{ .Values.redis.resources.limits.memory | quote }}
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false

@@ -90,11 +90,11 @@ spec:
             failureThreshold: 5
           resources:
             requests:
-              cpu: {{ .Values.app.resources.requests.cpu }}
-              memory: {{ .Values.app.resources.requests.memory }}
+              cpu: {{ .Values.app.resources.requests.cpu | quote }}
+              memory: {{ .Values.app.resources.requests.memory | quote }}
             limits:
-              cpu: {{ .Values.app.resources.limits.cpu }}
-              memory: {{ .Values.app.resources.limits.memory }}
+              cpu: {{ .Values.app.resources.limits.cpu | quote }}
+              memory: {{ .Values.app.resources.limits.memory | quote }}
           securityContext:
             runAsNonRoot: true
             readOnlyRootFilesystem: true
