@@ -216,6 +216,22 @@ def test_security_headers_on_error_responses():
     assert response.headers["Strict-Transport-Security"] == "max-age=63072000; includeSubDomains; preload"
 
 
+def test_docs_endpoint_has_relaxed_csp():
+    """Test that /docs has a relaxed CSP to allow Swagger UI assets."""
+    response = client.get("/docs")
+    assert response.status_code == 200
+    csp = response.headers["Content-Security-Policy"]
+    assert "cdn.jsdelivr.net" in csp
+    assert "'unsafe-inline'" in csp
+    assert "default-src 'self'" in csp
+
+
+def test_non_docs_endpoint_has_strict_csp():
+    """Test that non-docs endpoints still use strict CSP."""
+    response = client.get("/health")
+    assert response.headers["Content-Security-Policy"] == "default-src 'none'; frame-ancestors 'none'"
+
+
 # =============================================================================
 # CORS Tests
 # =============================================================================
