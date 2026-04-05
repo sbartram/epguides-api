@@ -81,12 +81,12 @@ spec:
             httpGet:
               path: /health
               port: 3000
-            periodSeconds: 10
+            periodSeconds: 60
           livenessProbe:
             httpGet:
               path: /health
               port: 3000
-            periodSeconds: 30
+            periodSeconds: 60
             failureThreshold: 5
           resources:
             requests:
