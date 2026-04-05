@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "epguides.fullname" . }}-config
+  labels:
+    {{- include "epguides.labels" . | nindent 4 }}
+data:
+  REDIS_HOST: "{{ include "epguides.fullname" . }}-redis"
+  REDIS_PORT: "6379"
+  LOG_LEVEL: {{ .Values.app.env.logLevel | quote }}
+  API_BASE_URL: {{ .Values.app.env.apiBaseUrl | quote }}
+  LOG_REQUESTS: {{ .Values.app.env.logRequests | quote }}
+  LLM_ENABLED: {{ .Values.app.env.llmEnabled | quote }}
+  LLM_API_URL: {{ .Values.app.env.llmApiUrl | quote }}
+  LOG_FORMAT: {{ .Values.app.env.logFormat | quote }}
+  CACHE_TTL_SECONDS: {{ .Values.app.env.cacheTtlSeconds | quote }}
+  GIT_SHA: {{ .Values.app.env.gitSha | quote }}
+  SENTRY_ENVIRONMENT: {{ .Values.app.env.sentryEnvironment | quote }}
+  SENTRY_TRACES_SAMPLE_RATE: {{ .Values.app.env.sentryTracesSampleRate | quote }}
