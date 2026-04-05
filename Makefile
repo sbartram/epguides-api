@@ -1,5 +1,6 @@
 .PHONY: help setup up down up-prod logs run test lint format format-check fix check coverage ci
 .PHONY: docs docs-build cache-clear deploy-prod doctor urls open clean
+.PHONY: docker-build docker-push k8s-deploy k8s-teardown
 
 .DEFAULT_GOAL := help
 
@@ -38,6 +39,12 @@ help:
 	@echo "  make up-prod        Start production"
 	@echo "  make deploy-prod    Build, restart, clear cache"
 	@echo "  make cache-clear    Flush Redis"
+	@echo ""
+	@echo "Kubernetes:"
+	@echo "  make docker-build   Build container image"
+	@echo "  make docker-push    Build and push to registry"
+	@echo "  make k8s-deploy     Deploy to k3s cluster"
+	@echo "  make k8s-teardown   Remove from k3s cluster"
 	@echo ""
 	@echo "Docs:"
 	@echo "  make docs           Serve docs locally"
@@ -168,6 +175,33 @@ docs:
 
 docs-build:
 	$(PYTHON) -m mkdocs build
+
+# =============================================================================
+# KUBERNETES
+# =============================================================================
+
+REGISTRY := registry.bartram.org
+IMAGE := $(REGISTRY)/epguides-api
+TAG ?= latest
+
+docker-build:
+	docker build -t $(IMAGE):$(TAG) .
+	@echo "Built $(IMAGE):$(TAG)"
+
+docker-push: docker-build
+	docker push $(IMAGE):$(TAG)
+	@echo "Pushed $(IMAGE):$(TAG)"
+
+k8s-deploy:
+	helm upgrade --install epguides ./helm/epguides -n epguides --create-namespace
+	@echo ""
+	@echo "Deployed. Check status:"
+	@echo "  kubectl get pods -n epguides"
+	@echo "  kubectl get svc -n epguides"
+
+k8s-teardown:
+	helm uninstall epguides -n epguides
+	@echo "Removed epguides from cluster"
 
 # =============================================================================
 # CLEANUP
