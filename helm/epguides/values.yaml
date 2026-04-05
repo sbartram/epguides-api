@@ -1,0 +1,51 @@
+nameOverride: ""
+fullnameOverride: ""
+
+app:
+  image:
+    repository: registry.bartram.org/epguides-api
+    tag: latest
+    pullPolicy: Always
+  replicaCount: 1
+  workers: 2
+  service:
+    type: LoadBalancer
+    port: 80
+    annotations:
+      metallb.universe.tf/loadBalancerIPs: ""  # Set to an IP from your MetalLB pool
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  env:
+    logLevel: INFO
+    apiBaseUrl: "http://epguides.local"
+    logRequests: "true"
+    llmEnabled: "false"
+    llmApiUrl: ""
+    logFormat: "json"
+    cacheTtlSeconds: "604800"
+    gitSha: ""
+    sentryEnvironment: "k3s"
+    sentryTracesSampleRate: "0.1"
+
+redis:
+  image:
+    repository: redis
+    tag: "7.4"
+    pullPolicy: IfNotPresent
+  maxmemory: 512mb
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+secrets:
+  llmApiKey: ""
+  sentryDsn: ""
