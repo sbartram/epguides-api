@@ -97,6 +97,7 @@ spec:
               memory: {{ .Values.app.resources.limits.memory | quote }}
           securityContext:
             runAsNonRoot: true
+            runAsUser: 1000
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
